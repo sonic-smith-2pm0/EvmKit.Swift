@@ -1,6 +1,7 @@
 import BigInt
+import ObjectMapper
 
-public struct ProviderTokenTransaction {
+public struct ProviderTokenTransaction: ImmutableMappable {
     public let blockNumber: Int
     public let timestamp: Int
     public let hash: Data
@@ -18,4 +19,25 @@ public struct ProviderTokenTransaction {
     public let gasPrice: Int
     public let gasUsed: Int
     public let cumulativeGasUsed: Int
+
+    public init(map: Map) throws {
+        blockNumber = try map.value("blockNumber", using: StringIntTransform())
+        timestamp = try map.value("timeStamp", using: StringIntTransform())
+        hash = try map.value("hash", using: HexDataTransform())
+        nonce = try map.value("nonce", using: StringIntTransform())
+        blockHash = try map.value("blockHash", using: HexDataTransform())
+        from = try map.value("from", using: HexAddressTransform())
+        contractAddress = try map.value("contractAddress", using: HexAddressTransform())
+        to = try map.value("to", using: HexAddressTransform())
+        value = try map.value("value", using: HexBigUIntTransform())
+        tokenName = try map.value("tokenName")
+        tokenSymbol = try map.value("tokenSymbol")
+        tokenDecimal = try map.value("tokenDecimal", using: StringIntTransform())
+        transactionIndex = try map.value("transactionIndex", using: StringIntTransform())
+        gasLimit = try map.value("gas", using: StringIntTransform())
+        gasPrice = try map.value("gasPrice", using: StringIntTransform())
+        gasUsed = try map.value("gasUsed", using: StringIntTransform())
+        cumulativeGasUsed = try map.value("cumulativeGasUsed", using: StringIntTransform())
+    }
+
 }
